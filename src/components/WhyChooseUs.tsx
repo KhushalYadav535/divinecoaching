@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { motion, useInView, useMotionValue, useTransform } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 
 const features = [
     { icon: '🤖', title: 'AI-Powered Learning', description: 'Personalized study plans crafted by AI. Adapts to your pace, strengths, and weaknesses in real time.', color: '#8b5cf6', stat: '3x faster' },
@@ -10,26 +10,10 @@ const features = [
     { icon: '🔒', title: 'Doubt Resolution 24/7', description: 'Never get stuck. Our doubt engine connects you to an expert within 60 seconds, round the clock.', color: '#ec4899', stat: '< 60s reply' },
 ];
 
-// Magnetic button hook
-function useMagnetic(strength = 0.3) {
-    const x = useMotionValue(0);
-    const y = useMotionValue(0);
-
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        const el = e.currentTarget;
-        const rect = el.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        x.set((e.clientX - cx) * strength);
-        y.set((e.clientY - cy) * strength);
-    };
-
-    const handleMouseLeave = () => {
-        x.set(0);
-        y.set(0);
-    };
-
-    return { x, y, handleMouseMove, handleMouseLeave };
+// Mouse leave hook (for card reset)
+function useMagneticLeave() {
+    const handleMouseLeave = () => { };
+    return { handleMouseLeave };
 }
 
 export default function WhyChooseUs() {
@@ -94,7 +78,7 @@ export default function WhyChooseUs() {
 function FeatureCard({ feature, index, inView }: { feature: (typeof features)[0]; index: number; inView: boolean }) {
     const cardRef = useRef<HTMLDivElement>(null);
     const [hovered, setHovered] = useState(false);
-    const { x, y, handleMouseMove, handleMouseLeave: magLeave } = useMagnetic(0.15);
+    const { handleMouseLeave: magLeave } = useMagneticLeave();
 
     const handleTilt = (e: React.MouseEvent<HTMLDivElement>) => {
         const el = cardRef.current;

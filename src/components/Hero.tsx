@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, type Variants } from 'framer-motion';
 import ParticlesBackground from './ParticlesBackground';
 
 const floatingIcons = [
@@ -43,11 +43,11 @@ export default function Hero() {
   const { displayed: divineText, done: divineDone } = useTypewriter('DIVINE', 110, 800);
   const { displayed: subtitleText } = useTypewriter('COACHING INSTITUTE', 60, 1600);
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.34, 1.56, 0.64, 1] } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: 'easeOut' } },
   };
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 2.2 } },
   };

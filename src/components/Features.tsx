@@ -1,5 +1,5 @@
-import { useRef, useEffect } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useInView, type Variants } from 'framer-motion';
 
 const features = [
     { icon: '🎥', title: 'Live + Recorded Classes', desc: '4K quality streams with dual-screen view and speed control.' },
@@ -17,7 +17,7 @@ const features = [
 ];
 
 // Wave animation variant — cards enter in a wave
-function getWaveVariant(i: number) {
+function getWaveVariant(i: number): Variants {
     const col = i % 4;
     const row = Math.floor(i / 4);
     return {
@@ -30,11 +30,12 @@ function getWaveVariant(i: number) {
             transition: {
                 duration: 0.6,
                 delay: row * 0.1 + col * 0.05,
-                ease: [0.34, 1.56, 0.64, 1],
+                ease: 'backOut',
             },
         },
     };
 }
+
 
 export default function Features() {
     const ref = useRef<HTMLElement>(null);
